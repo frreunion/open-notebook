@@ -191,7 +191,11 @@ export function useNotebookChat({ notebookId, sources, notes, contextSelections 
   // Build context from sources and notes based on user selections
   const buildContext = useCallback(async () => {
     // Build context_config mapping IDs to selection modes
-    const context_config: { sources: Record<string, string>, notes: Record<string, string> } = {
+    const context_config: {
+      sources: Record<string, string>
+      notes: Record<string, string>
+      experiments?: Record<string, string>
+    } = {
       sources: {},
       notes: {}
     }
@@ -217,6 +221,14 @@ export function useNotebookChat({ notebookId, sources, notes, contextSelections 
         context_config.notes[note.id] = 'not in'
       }
     })
+
+    // Map optional experiment selections (only attached when present)
+    if (contextSelections.experiments) {
+      const expEntries = Object.entries(contextSelections.experiments).filter(([, mode]) => mode === 'full')
+      if (expEntries.length > 0) {
+        context_config.experiments = Object.fromEntries(expEntries.map(([id]) => [id, 'full content']))
+      }
+    }
 
     // Call API to build context with actual content
     const response = await chatApi.buildContext({

@@ -135,6 +135,27 @@ CASES = [
         "/api/transformations",
         None,
     ),
+    (
+        "papers",
+        "api.routers.papers.PaperMetadata.get_all",
+        "GET",
+        "/api/papers/metadata",
+        None,
+    ),
+    (
+        "experiments",
+        "api.routers.experiments.ExperimentGroup.get_all",
+        "GET",
+        "/api/experiments/groups",
+        None,
+    ),
+    (
+        "matrix",
+        "api.routers.matrix.LiteratureMatrix.get_by_notebook",
+        "GET",
+        "/api/matrices?notebook_id=notebook:1",
+        None,
+    ),
 ]
 
 

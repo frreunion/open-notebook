@@ -16,10 +16,12 @@ import { useIsDesktop } from '@/lib/hooks/use-media-query'
 import { useTranslation } from '@/lib/hooks/use-translation'
 import { cn } from '@/lib/utils'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { FileText, StickyNote, MessageSquare } from 'lucide-react'
+import { FileText, StickyNote, MessageSquare, FlaskConical, Table2 } from 'lucide-react'
 import { ArrowStart } from '@/components/ui/directional-icons'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
+import { ExperimentLedgerView } from '@/components/research/ExperimentLedgerView'
+import { LiteratureMatrixView } from '@/components/research/LiteratureMatrixView'
 import {
   applyBulkSourceContext,
   applyBulkNoteContext,
@@ -58,6 +60,9 @@ export default function NotebookPage() {
 
   // Detect desktop to avoid double-mounting ChatColumn
   const isDesktop = useIsDesktop()
+
+  // Top-level workspace tab (reading & chat default, plus DL research workbench tabs)
+  const [workspaceTab, setWorkspaceTab] = useState<'reading' | 'experiments' | 'matrix'>('reading')
 
   // Mobile tab state (Sources, Notes, or Chat)
   const [mobileActiveTab, setMobileActiveTab] = useState<'sources' | 'notes' | 'chat'>('chat')
@@ -115,6 +120,16 @@ export default function NotebookPage() {
     }))
   }
 
+  const handleExperimentContextModeChange = (runId: string, mode: NoteContextMode) => {
+    setContextSelections(prev => ({
+      ...prev,
+      experiments: {
+        ...(prev.experiments ?? {}),
+        [runId]: mode
+      }
+    }))
+  }
+
   // Bulk-apply a context action (insights-only / full / exclude) to every
   // source at once (#223). Also records the action as the default for sources
   // loaded later (#915).
@@ -163,11 +178,38 @@ export default function NotebookPage() {
   return (
     <AppShell>
       <div className="flex flex-col flex-1 min-h-0">
-        <div className="flex-shrink-0 p-6 pb-0">
+        <div className="flex-shrink-0 p-6 pb-0 space-y-4">
           <NotebookHeader notebook={notebook} />
+          <Tabs value={workspaceTab} onValueChange={(v) => setWorkspaceTab(v as 'reading' | 'experiments' | 'matrix')}>
+            <TabsList>
+              <TabsTrigger value="reading" className="gap-2">
+                <MessageSquare className="h-4 w-4" />
+                {t('research.tabReading')}
+              </TabsTrigger>
+              <TabsTrigger value="experiments" className="gap-2">
+                <FlaskConical className="h-4 w-4" />
+                {t('research.experimentLedger')}
+              </TabsTrigger>
+              <TabsTrigger value="matrix" className="gap-2">
+                <Table2 className="h-4 w-4" />
+                {t('research.literatureMatrix')}
+              </TabsTrigger>
+            </TabsList>
+          </Tabs>
         </div>
 
-        <div className="flex-1 p-6 pt-6 overflow-x-auto flex flex-col">
+        <div className="flex-1 p-6 pt-4 overflow-x-auto flex flex-col min-h-0">
+          {workspaceTab === 'experiments' ? (
+            <ExperimentLedgerView
+              notebookId={notebookId}
+              sources={sources}
+              experimentSelections={contextSelections.experiments ?? {}}
+              onExperimentContextChange={handleExperimentContextModeChange}
+            />
+          ) : workspaceTab === 'matrix' ? (
+            <LiteratureMatrixView notebookId={notebookId} sources={sources} />
+          ) : (
+            <>
           {/* Mobile: Tabbed interface - only render on mobile to avoid double-mounting */}
           {!isDesktop && (
             <>
@@ -281,6 +323,8 @@ export default function NotebookPage() {
               />
             </div>
           </div>
+            </>
+          )}
         </div>
       </div>
     </AppShell>

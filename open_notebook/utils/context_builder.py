@@ -322,6 +322,30 @@ async def build_notebook_context(
             except Exception as e:
                 logger.warning(f"Error processing note {note_id}: {str(e)}")
                 continue
+
+        experiment_config = context_config.get("experiments")
+        if isinstance(experiment_config, dict) and experiment_config:
+            from open_notebook.domain.experiment import ExperimentRun
+
+            experiment_items: list = []
+            for run_id, status in experiment_config.items():
+                if not isinstance(status, str) or "not in" in status:
+                    continue
+                try:
+                    full_run_id = _ensure_prefix("experiment_run", run_id)
+                    run = await ExperimentRun.get(full_run_id)
+                    if not run:
+                        continue
+                    run_context = run.get_context(context_size="long")
+                    experiment_items.append(run_context)
+                    total_content += str(run_context)
+                except Exception as e:
+                    logger.warning(
+                        f"Error processing experiment run {run_id}: {str(e)}"
+                    )
+                    continue
+            if experiment_items:
+                context_data["experiments"] = experiment_items
     else:
         # Default behavior - include all sources and notes with short context
         sources = await notebook.get_sources()

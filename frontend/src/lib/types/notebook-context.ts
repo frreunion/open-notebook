@@ -5,4 +5,5 @@ export type NoteContextMode = Exclude<ContextMode, 'insights'>
 export interface ContextSelections {
   sources: Record<string, ContextMode>
   notes: Record<string, NoteContextMode>
+  experiments?: Record<string, NoteContextMode>
 }

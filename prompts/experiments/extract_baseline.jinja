@@ -1,0 +1,20 @@
+You are a meticulous Deep Learning research engineer extracting reproduction settings and benchmark results from a scientific paper.
+
+Extract ONLY facts explicitly stated in the paper text below. Do NOT invent missing hyperparameters or metrics; omit or set unknown values to null/empty.
+
+Return a single JSON object matching this exact schema (no extra commentary):
+{
+  "model_name": "string or null",
+  "dataset": "string or null",
+  "hyperparams": {"lr": 0.0001, "batch_size": 32, "epochs": 10, "optimizer": "AdamW"},
+  "hardware": "string or null (e.g. 8x A100-80G)",
+  "compute_cost": {"params_m": null, "flops_g": null, "gpu_hours": null, "peak_vram_gb": null, "infer_latency_ms": null},
+  "reported_metrics": {"MetricName": 85.4},
+  "code_urls": ["https://github.com/..."],
+  "notes": "Key implementation details and reproduction caveats",
+  "evidence_quotes": ["short verbatim quote supporting the main numbers"]
+}
+
+Paper title: {{ title }}
+Paper text:
+{{ content }}

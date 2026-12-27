@@ -1,0 +1,107 @@
+-- Migration 30: DL/AI Research Workbench tables
+-- Adds paper_metadata, experiment_group, experiment_run, literature_matrix,
+-- matrix_cell, relation tables (reproduces, derived_from), and cascade events.
+-- Note: dynamic object/array fields on SCHEMAFULL tables use FLEXIBLE so
+-- SurrealDB preserves arbitrary hyperparam, metric, ablation, and column keys.
+
+DEFINE TABLE IF NOT EXISTS paper_metadata SCHEMAFULL;
+DEFINE FIELD IF NOT EXISTS source ON TABLE paper_metadata TYPE record<source>;
+DEFINE FIELD IF NOT EXISTS arxiv_id ON TABLE paper_metadata TYPE option<string>;
+DEFINE FIELD IF NOT EXISTS doi ON TABLE paper_metadata TYPE option<string>;
+DEFINE FIELD IF NOT EXISTS authors ON TABLE paper_metadata TYPE option<array<string>> DEFAULT [];
+DEFINE FIELD IF NOT EXISTS year ON TABLE paper_metadata TYPE option<int>;
+DEFINE FIELD IF NOT EXISTS venue ON TABLE paper_metadata TYPE option<string>;
+DEFINE FIELD IF NOT EXISTS abstract ON TABLE paper_metadata TYPE option<string>;
+DEFINE FIELD IF NOT EXISTS bib_key ON TABLE paper_metadata TYPE string;
+DEFINE FIELD IF NOT EXISTS bibtex ON TABLE paper_metadata TYPE string;
+DEFINE FIELD IF NOT EXISTS code_urls ON TABLE paper_metadata TYPE option<array<string>> DEFAULT [];
+DEFINE FIELD IF NOT EXISTS paper_tags ON TABLE paper_metadata TYPE option<array<string>> DEFAULT [];
+DEFINE FIELD IF NOT EXISTS created ON TABLE paper_metadata TYPE option<datetime> DEFAULT time::now();
+DEFINE FIELD IF NOT EXISTS updated ON TABLE paper_metadata TYPE option<datetime> DEFAULT time::now();
+
+DEFINE INDEX IF NOT EXISTS idx_paper_metadata_source ON TABLE paper_metadata FIELDS source UNIQUE;
+DEFINE INDEX IF NOT EXISTS idx_paper_metadata_arxiv ON TABLE paper_metadata FIELDS arxiv_id;
+DEFINE INDEX IF NOT EXISTS idx_paper_metadata_doi ON TABLE paper_metadata FIELDS doi;
+
+DEFINE TABLE IF NOT EXISTS experiment_group SCHEMAFULL;
+DEFINE FIELD IF NOT EXISTS notebook ON TABLE experiment_group TYPE record<notebook>;
+DEFINE FIELD IF NOT EXISTS name ON TABLE experiment_group TYPE string;
+DEFINE FIELD IF NOT EXISTS description ON TABLE experiment_group TYPE option<string>;
+DEFINE FIELD IF NOT EXISTS primary_metrics ON TABLE experiment_group FLEXIBLE TYPE option<array> DEFAULT [];
+DEFINE FIELD IF NOT EXISTS ablation_factors ON TABLE experiment_group TYPE option<array<string>> DEFAULT [];
+DEFINE FIELD IF NOT EXISTS created ON TABLE experiment_group TYPE option<datetime> DEFAULT time::now();
+DEFINE FIELD IF NOT EXISTS updated ON TABLE experiment_group TYPE option<datetime> DEFAULT time::now();
+
+DEFINE INDEX IF NOT EXISTS idx_exp_group_notebook ON TABLE experiment_group FIELDS notebook;
+
+DEFINE TABLE IF NOT EXISTS experiment_run SCHEMAFULL;
+DEFINE FIELD IF NOT EXISTS group ON TABLE experiment_run TYPE record<experiment_group>;
+DEFINE FIELD IF NOT EXISTS notebook ON TABLE experiment_run TYPE record<notebook>;
+DEFINE FIELD IF NOT EXISTS name ON TABLE experiment_run TYPE string;
+DEFINE FIELD IF NOT EXISTS run_type ON TABLE experiment_run TYPE string DEFAULT 'proposed';
+DEFINE FIELD IF NOT EXISTS status ON TABLE experiment_run TYPE string DEFAULT 'planned';
+DEFINE FIELD IF NOT EXISTS is_paper_reported ON TABLE experiment_run TYPE bool DEFAULT false;
+DEFINE FIELD IF NOT EXISTS model_name ON TABLE experiment_run TYPE option<string>;
+DEFINE FIELD IF NOT EXISTS dataset ON TABLE experiment_run TYPE option<string>;
+DEFINE FIELD IF NOT EXISTS hyperparams ON TABLE experiment_run FLEXIBLE TYPE option<object> DEFAULT {};
+DEFINE FIELD IF NOT EXISTS ablation_flags ON TABLE experiment_run FLEXIBLE TYPE option<object> DEFAULT {};
+DEFINE FIELD IF NOT EXISTS seed ON TABLE experiment_run TYPE option<int>;
+DEFINE FIELD IF NOT EXISTS hardware ON TABLE experiment_run TYPE option<string>;
+DEFINE FIELD IF NOT EXISTS compute_cost ON TABLE experiment_run FLEXIBLE TYPE option<object> DEFAULT {};
+DEFINE FIELD IF NOT EXISTS repo_url ON TABLE experiment_run TYPE option<string>;
+DEFINE FIELD IF NOT EXISTS git_commit ON TABLE experiment_run TYPE option<string>;
+DEFINE FIELD IF NOT EXISTS run_command ON TABLE experiment_run TYPE option<string>;
+DEFINE FIELD IF NOT EXISTS metrics ON TABLE experiment_run FLEXIBLE TYPE option<object> DEFAULT {};
+DEFINE FIELD IF NOT EXISTS reported_metrics ON TABLE experiment_run FLEXIBLE TYPE option<object> DEFAULT {};
+DEFINE FIELD IF NOT EXISTS hypothesis ON TABLE experiment_run TYPE option<string>;
+DEFINE FIELD IF NOT EXISTS notes ON TABLE experiment_run TYPE option<string>;
+DEFINE FIELD IF NOT EXISTS artifacts ON TABLE experiment_run FLEXIBLE TYPE option<array> DEFAULT [];
+DEFINE FIELD IF NOT EXISTS source_refs ON TABLE experiment_run TYPE option<array<record<source>>> DEFAULT [];
+DEFINE FIELD IF NOT EXISTS parent_run ON TABLE experiment_run TYPE option<record<experiment_run>>;
+DEFINE FIELD IF NOT EXISTS created ON TABLE experiment_run TYPE option<datetime> DEFAULT time::now();
+DEFINE FIELD IF NOT EXISTS updated ON TABLE experiment_run TYPE option<datetime> DEFAULT time::now();
+
+DEFINE INDEX IF NOT EXISTS idx_exp_run_group ON TABLE experiment_run FIELDS group;
+DEFINE INDEX IF NOT EXISTS idx_exp_run_notebook ON TABLE experiment_run FIELDS notebook;
+DEFINE INDEX IF NOT EXISTS idx_exp_run_status ON TABLE experiment_run FIELDS status;
+
+DEFINE TABLE IF NOT EXISTS reproduces TYPE RELATION FROM experiment_run TO source;
+DEFINE TABLE IF NOT EXISTS derived_from TYPE RELATION FROM experiment_run TO experiment_run;
+
+DEFINE TABLE IF NOT EXISTS literature_matrix SCHEMAFULL;
+DEFINE FIELD IF NOT EXISTS notebook ON TABLE literature_matrix TYPE record<notebook>;
+DEFINE FIELD IF NOT EXISTS name ON TABLE literature_matrix TYPE string;
+DEFINE FIELD IF NOT EXISTS description ON TABLE literature_matrix TYPE option<string>;
+DEFINE FIELD IF NOT EXISTS columns ON TABLE literature_matrix FLEXIBLE TYPE option<array> DEFAULT [];
+DEFINE FIELD IF NOT EXISTS created ON TABLE literature_matrix TYPE option<datetime> DEFAULT time::now();
+DEFINE FIELD IF NOT EXISTS updated ON TABLE literature_matrix TYPE option<datetime> DEFAULT time::now();
+
+DEFINE INDEX IF NOT EXISTS idx_lit_matrix_notebook ON TABLE literature_matrix FIELDS notebook;
+
+DEFINE TABLE IF NOT EXISTS matrix_cell SCHEMAFULL;
+DEFINE FIELD IF NOT EXISTS matrix ON TABLE matrix_cell TYPE record<literature_matrix>;
+DEFINE FIELD IF NOT EXISTS source ON TABLE matrix_cell TYPE record<source>;
+DEFINE FIELD IF NOT EXISTS column_key ON TABLE matrix_cell TYPE string;
+DEFINE FIELD IF NOT EXISTS value ON TABLE matrix_cell TYPE string DEFAULT '';
+DEFINE FIELD IF NOT EXISTS evidence ON TABLE matrix_cell TYPE option<string>;
+DEFINE FIELD IF NOT EXISTS is_manual ON TABLE matrix_cell TYPE bool DEFAULT false;
+DEFINE FIELD IF NOT EXISTS status ON TABLE matrix_cell TYPE string DEFAULT 'completed';
+DEFINE FIELD IF NOT EXISTS error_message ON TABLE matrix_cell TYPE option<string>;
+DEFINE FIELD IF NOT EXISTS created ON TABLE matrix_cell TYPE option<datetime> DEFAULT time::now();
+DEFINE FIELD IF NOT EXISTS updated ON TABLE matrix_cell TYPE option<datetime> DEFAULT time::now();
+
+DEFINE INDEX IF NOT EXISTS idx_matrix_cell_unique ON TABLE matrix_cell FIELDS matrix, source, column_key UNIQUE;
+DEFINE INDEX IF NOT EXISTS idx_matrix_cell_matrix ON TABLE matrix_cell FIELDS matrix;
+
+DEFINE EVENT IF NOT EXISTS paper_research_source_delete ON TABLE source WHEN ($after == NONE) THEN {
+    DELETE paper_metadata WHERE source == $before.id;
+    DELETE matrix_cell WHERE source == $before.id;
+};
+
+DEFINE EVENT IF NOT EXISTS experiment_group_delete ON TABLE experiment_group WHEN ($after == NONE) THEN {
+    DELETE experiment_run WHERE group == $before.id;
+};
+
+DEFINE EVENT IF NOT EXISTS literature_matrix_delete ON TABLE literature_matrix WHEN ($after == NONE) THEN {
+    DELETE matrix_cell WHERE matrix == $before.id;
+};
