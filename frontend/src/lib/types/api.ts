@@ -249,6 +249,7 @@ export interface SendNotebookChatMessageRequest {
   context: {
     sources: Array<Record<string, unknown>>
     notes: Array<Record<string, unknown>>
+    experiments?: Array<Record<string, unknown>>
   }
   model_override?: string
 }
@@ -258,6 +259,7 @@ export interface BuildContextRequest {
   context_config: {
     sources: Record<string, string>
     notes: Record<string, string>
+    experiments?: Record<string, string>
   }
 }
 
@@ -265,6 +267,7 @@ export interface BuildContextResponse {
   context: {
     sources: Array<Record<string, unknown>>
     notes: Array<Record<string, unknown>>
+    experiments?: Array<Record<string, unknown>>
   }
   token_count: number
   char_count: number

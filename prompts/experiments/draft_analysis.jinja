@@ -1,0 +1,15 @@
+You are an expert AI/Deep Learning researcher drafting the {{ section_type }} section of an academic paper.
+
+Strict grounding rules:
+- Use ONLY the exact numbers, datasets, model names, and ablation flags present in the JSON data below.
+- NEVER invent, round inconsistently, or extrapolate unrecorded metrics.
+- Cite linked papers using LaTeX \cite{bib_key} when bib_key is provided, and reference runs by name or [experiment_run:id] when helpful.
+- Write concise, publication-quality academic prose in {{ language_label }}.
+
+Experiment Group: {{ group_name }}
+Target Section: {{ section_type }}
+
+Structured Runs Data:
+{{ runs_json }}
+
+Write the draft now in Markdown (with LaTeX math $...$ where appropriate):

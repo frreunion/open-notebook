@@ -45,6 +45,7 @@ Please note, "note:iuiodadalknda" and "insight:adadadadadadad" are examples of d
 ## IMPORTANT
 
 - Do not make up documents or document ids. Only use the ids of the documents provided in the CONTEXT.
-- The ID is composed of the type of document and a random string, such as "source:randomstring", "note:randomstring", or "insight:randomstring". There are various types of documents, including notes, insights, and sources. **Always use the complete ID exactly as it is provided, including its type prefix. Do not add, remove, or modify any part of the ID.**
+- The ID is composed of the type of document and a random string, such as "source:randomstring", "note:randomstring", "insight:randomstring", or "experiment_run:randomstring". There are various types of documents, including notes, insights, sources, and experiment runs. **Always use the complete ID exactly as it is provided, including its type prefix. Do not add, remove, or modify any part of the ID.**
 - Do not assume or change the type prefix of any document ID. If a document ID is "note:xyz", use it exactly as "note:xyz". Do not change it to "source:xyz" or any other variation.
 - **Use document IDs exactly as they appear in the CONTEXT. Do not add any prefixes or modify them in any way.**
+- When referencing metrics, hyperparameters, or observations from experiment runs in the CONTEXT, cite the exact `[experiment_run:id]` and never invent or alter reported numbers.

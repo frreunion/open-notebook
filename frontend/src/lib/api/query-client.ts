@@ -35,4 +35,9 @@ export const QUERY_KEYS = {
   episodeProfiles: ['podcasts', 'episode-profiles'] as const,
   speakerProfiles: ['podcasts', 'speaker-profiles'] as const,
   languages: ['languages'] as const,
+  paperMetadata: (notebookId?: string) => ['papers', 'metadata', notebookId ?? 'all'] as const,
+  experimentGroups: (notebookId?: string) => ['experiments', 'groups', notebookId ?? 'all'] as const,
+  experimentRuns: (notebookId?: string, groupId?: string) => ['experiments', 'runs', notebookId ?? 'all', groupId ?? 'all'] as const,
+  matrices: (notebookId: string) => ['matrices', notebookId] as const,
+  matrix: (matrixId: string) => ['matrix', matrixId] as const,
 }

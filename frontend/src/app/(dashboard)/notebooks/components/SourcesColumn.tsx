@@ -10,13 +10,16 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { Plus, FileText, Link2, ChevronDown, Loader2, ListChecks } from 'lucide-react'
+import { Plus, FileText, Link2, ChevronDown, Loader2, ListChecks, BookOpen, FileCode2 } from 'lucide-react'
 import { LoadingSpinner } from '@/components/common/LoadingSpinner'
 import { EmptyState } from '@/components/common/EmptyState'
 import { AddSourceDialog } from '@/components/sources/AddSourceDialog'
 import { AddExistingSourceDialog } from '@/components/sources/AddExistingSourceDialog'
+import { ImportPaperDialog } from '@/components/research/ImportPaperDialog'
+import { BibtexExportDialog } from '@/components/research/BibtexExportDialog'
 import { SourceCard } from '@/components/sources/SourceCard'
 import { useDeleteSource, useRetrySource, useRemoveSourceFromNotebook } from '@/lib/hooks/use-sources'
+import { useNotebookPaperMetadata } from '@/lib/hooks/use-papers'
 import { ConfirmDialog } from '@/components/common/ConfirmDialog'
 import { useModalManager } from '@/lib/hooks/use-modal-manager'
 import { ContextMode } from '../[id]/page'
@@ -59,6 +62,8 @@ export function SourcesColumn({
   const [dropdownOpen, setDropdownOpen] = useState(false)
   const [addDialogOpen, setAddDialogOpen] = useState(false)
   const [addExistingDialogOpen, setAddExistingDialogOpen] = useState(false)
+  const [importPaperDialogOpen, setImportPaperDialogOpen] = useState(false)
+  const [bibtexExportOpen, setBibtexExportOpen] = useState(false)
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
   const [sourceToDelete, setSourceToDelete] = useState<string | null>(null)
   const [removeDialogOpen, setRemoveDialogOpen] = useState(false)
@@ -68,6 +73,11 @@ export function SourcesColumn({
   const deleteSource = useDeleteSource()
   const retrySource = useRetrySource()
   const removeFromNotebook = useRemoveSourceFromNotebook()
+  const { data: paperMetadataList = [] } = useNotebookPaperMetadata(notebookId)
+  const metadataBySource = useMemo(() => {
+    const map = new Map(paperMetadataList.map((item) => [item.source, item]))
+    return map
+  }, [paperMetadataList])
 
   // Collapsible column state
   const { sourcesCollapsed: storedSourcesCollapsed, toggleSources } = useNotebookColumnsStore()
@@ -206,6 +216,14 @@ export function SourcesColumn({
                       <Link2 className="h-4 w-4 me-2" />
                       {t('sources.addExistingTitle')}
                     </DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => { setDropdownOpen(false); setImportPaperDialogOpen(true); }}>
+                      <BookOpen className="h-4 w-4 me-2 text-teal" />
+                      {t('research.importPaperMenu')}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => { setDropdownOpen(false); setBibtexExportOpen(true); }}>
+                      <FileCode2 className="h-4 w-4 me-2" />
+                      {t('research.exportBibtexMenu')}
+                    </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
                 {collapseButton}
@@ -237,6 +255,7 @@ export function SourcesColumn({
                     onRemoveFromNotebook={handleRemoveFromNotebook}
                     onRefresh={onRefresh}
                     showRemoveFromNotebook={true}
+                    paperMetadata={metadataBySource.get(source.id)}
                     contextMode={contextSelections?.[source.id] ?? 'off'}
                     onContextModeChange={onContextModeChange
                       ? (mode) => onContextModeChange(source.id, mode)
@@ -267,6 +286,19 @@ export function SourcesColumn({
         onOpenChange={setAddExistingDialogOpen}
         notebookId={notebookId}
         onSuccess={onRefresh}
+      />
+
+      <ImportPaperDialog
+        open={importPaperDialogOpen}
+        onOpenChange={setImportPaperDialogOpen}
+        notebookId={notebookId}
+        onImported={onRefresh}
+      />
+
+      <BibtexExportDialog
+        open={bibtexExportOpen}
+        onOpenChange={setBibtexExportOpen}
+        notebookId={notebookId}
       />
 
       <ConfirmDialog

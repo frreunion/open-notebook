@@ -1,0 +1,13 @@
+-- Rollback Migration 30: remove DL/AI Research Workbench schema
+
+REMOVE EVENT IF EXISTS literature_matrix_delete ON TABLE literature_matrix;
+REMOVE EVENT IF EXISTS experiment_group_delete ON TABLE experiment_group;
+REMOVE EVENT IF EXISTS paper_research_source_delete ON TABLE source;
+
+REMOVE TABLE IF EXISTS matrix_cell;
+REMOVE TABLE IF EXISTS literature_matrix;
+REMOVE TABLE IF EXISTS derived_from;
+REMOVE TABLE IF EXISTS reproduces;
+REMOVE TABLE IF EXISTS experiment_run;
+REMOVE TABLE IF EXISTS experiment_group;
+REMOVE TABLE IF EXISTS paper_metadata;

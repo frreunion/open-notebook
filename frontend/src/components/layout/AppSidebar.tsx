@@ -39,6 +39,7 @@ import {
   Plus,
   Wrench,
   Command,
+  FlaskConical,
 } from 'lucide-react'
 import { useDirection } from '@radix-ui/react-direction'
 import { ChevronStart } from '@/components/ui/directional-icons'
@@ -54,6 +55,7 @@ const getNavigation = (t: TFunction) => [
     title: t('navigation.process'),
     items: [
       { name: t('navigation.notebooks'), href: '/notebooks', icon: Book, iconClass: 'text-teal' },
+      { name: t('navigation.experiments'), href: '/experiments', icon: FlaskConical, iconClass: 'text-fern' },
       { name: t('navigation.askAndSearch'), href: '/search', icon: Search, iconClass: undefined },
     ],
   },

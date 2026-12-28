@@ -30,6 +30,7 @@ import type { TFunction } from 'i18next'
 import { cn } from '@/lib/utils'
 import { ContextToggle } from '@/components/common/ContextToggle'
 import { ContextMode } from '@/app/(dashboard)/notebooks/[id]/page'
+import type { PaperMetadataResponse } from '@/lib/types/research'
 
 interface SourceCardProps {
   source: SourceListResponse
@@ -43,6 +44,7 @@ interface SourceCardProps {
   showRemoveFromNotebook?: boolean
   contextMode?: ContextMode
   onContextModeChange?: (mode: ContextMode) => void
+  paperMetadata?: PaperMetadataResponse
 }
 
 const SOURCE_TYPE_ICONS = {
@@ -118,7 +120,8 @@ function SourceCardImpl({
   className,
   showRemoveFromNotebook = false,
   contextMode,
-  onContextModeChange
+  onContextModeChange,
+  paperMetadata
 }: SourceCardProps) {
   const { t } = useTranslation()
   const statusConfigMap = getStatusConfig(t)
@@ -322,6 +325,31 @@ function SourceCardImpl({
                 </>
               )}
             </div>
+            {paperMetadata && (
+              <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
+                {paperMetadata.year && (
+                  <span className="inline-flex items-center rounded bg-sage-tint px-1.5 py-0.5 text-[10px] font-mono text-sage">
+                    {paperMetadata.year}
+                  </span>
+                )}
+                {paperMetadata.arxiv_id && (
+                  <span className="inline-flex items-center rounded bg-teal-tint px-1.5 py-0.5 text-[10px] font-mono text-teal">
+                    arXiv:{paperMetadata.arxiv_id}
+                  </span>
+                )}
+                {paperMetadata.code_urls && paperMetadata.code_urls.length > 0 && (
+                  <a
+                    href={paperMetadata.code_urls[0]}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="inline-flex items-center rounded bg-fern-tint px-1.5 py-0.5 text-[10px] font-mono text-fern-deep hover:underline"
+                  >
+                    {t('research.codeBadge')}
+                  </a>
+                )}
+              </div>
+            )}
           </div>
 
           {/* Context toggle and actions */}
@@ -491,7 +519,9 @@ function areEqual(prev: SourceCardProps, next: SourceCardProps): boolean {
     topicsEqual(p.topics, n.topics) &&
     prev.contextMode === next.contextMode &&
     prev.showRemoveFromNotebook === next.showRemoveFromNotebook &&
-    prev.className === next.className
+    prev.className === next.className &&
+    prev.paperMetadata?.id === next.paperMetadata?.id &&
+    prev.paperMetadata?.bib_key === next.paperMetadata?.bib_key
   )
 }
 

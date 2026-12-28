@@ -20,6 +20,7 @@ from .embedding_commands import (
     embed_source_command,
     rebuild_embeddings_command,
 )
+from .matrix_commands import extract_matrix_cells_command
 from .podcast_commands import generate_podcast_command
 from .source_commands import process_source_command
 
@@ -30,6 +31,7 @@ __all__ = [
     "embed_source_command",
     "rebuild_embeddings_command",
     # Other commands
+    "extract_matrix_cells_command",
     "generate_podcast_command",
     "process_source_command",
 ]

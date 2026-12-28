@@ -41,11 +41,14 @@ from api.routers import (
     embedding,
     embedding_rebuild,
     episode_profiles,
+    experiments,
     insights,
     languages,
+    matrix,
     models,
     notebooks,
     notes,
+    papers,
     podcasts,
     providers,
     search,
@@ -483,6 +486,9 @@ app.include_router(credentials.router, prefix="/api", tags=["credentials"])
 app.include_router(providers.router, prefix="/api", tags=["providers"])
 app.include_router(capabilities.router, prefix="/api", tags=["capabilities"])
 app.include_router(languages.router, prefix="/api", tags=["languages"])
+app.include_router(papers.router, prefix="/api", tags=["papers"])
+app.include_router(experiments.router, prefix="/api", tags=["experiments"])
+app.include_router(matrix.router, prefix="/api", tags=["matrix"])
 
 
 @app.get("/")
