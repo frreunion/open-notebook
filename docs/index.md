@@ -1,28 +1,20 @@
-# Open Notebook Documentation
+# ResearchNotebook 文档总览
 
-Open Notebook is a self-hosted, privacy-focused AI research assistant. New here? Start with **[0-START-HERE](0-START-HERE/index.md)**: pick a quick start and you'll have a working chat in a few minutes.
+欢迎查阅 **ResearchNotebook（深度学习科研工作台）** 官方中文文档。
 
-| Section | Read it when you want to… |
-|---|---|
-| **[0-START-HERE](0-START-HERE/index.md)** | Install for the first time with a cloud provider or local Ollama |
-| **[1-INSTALLATION](1-INSTALLATION/index.md)** | Choose an install route: Docker Compose (recommended), from source, Windows native, single container (deprecated) |
-| **[2-CORE-CONCEPTS](2-CORE-CONCEPTS/index.md)** | Understand notebooks, sources, notes, context, chat vs. transformations, podcasts |
-| **[3-USER-GUIDE](3-USER-GUIDE/index.md)** | Add sources, chat, take notes, search, create podcasts |
-| **[4-AI-PROVIDERS](4-AI-PROVIDERS/index.md)** | Connect a provider, set default models, compare what each provider supports |
-| **[5-CONFIGURATION](5-CONFIGURATION/index.md)** | Look up provider details, environment variables, security, reverse proxy, local TTS/STT |
-| **[6-TROUBLESHOOTING](6-TROUBLESHOOTING/index.md)** | Fix something that isn't working |
-| **[7-DEVELOPMENT](7-DEVELOPMENT/index.md)** | Contribute: architecture, development setup, API reference, decision records |
+## 文档导航
 
-## Common questions
+| 文档 | 内容简介 |
+| --- | --- |
+| [快速开始与配置指南](quick-start.md) | Docker Compose、单容器、本地开发环境启动，以及 AI 模型凭据与核心环境变量说明 |
+| [实验记录台账指南](experiment-ledger.md) | 实验组与 Run 管理、复现差值 `Δ`、消融开关、W&B/MLflow 导入、Python 自动上报与 LaTeX 三线表导出 |
+| [学术文献与文献矩阵指南](literature-matrix.md) | arXiv / DOI / BibTeX 导入与导出、8 维跨论文对比矩阵、AI 批量提取、人工锁定与 Related Work 草稿 |
+| [Google Cloud Run 云端部署指南](deployment-cloudrun.md) | 基于 Cloud Build、Artifact Registry、Cloud Storage 与 Secret Manager 的完整云端部署与持久化方案 |
+| [系统架构与 API 参考](architecture.md) | 前后端与异步 Worker 分层、SurrealDB 数据模型（含 Migration v30）以及核心 REST 接口说明 |
 
-- **Chat doesn't work after installing.** Set the default models: [Connect a provider](4-AI-PROVIDERS/index.md#connect-a-provider), step 4.
-- **Which provider should I use?** [Choosing providers](4-AI-PROVIDERS/index.md#choosing-providers)
-- **How do I change a setting in Docker?** [Changing settings](1-INSTALLATION/docker-compose.md#changing-settings)
-- **How do I reach it from another machine?** [Access from another machine](1-INSTALLATION/docker-compose.md#access-from-another-machine)
-- **Something's broken.** [Quick Fixes](6-TROUBLESHOOTING/quick-fixes.md) · [AI & Chat Issues](6-TROUBLESHOOTING/ai-chat-issues.md) · [Connection Issues](6-TROUBLESHOOTING/connection-issues.md)
+## 推荐科研工作流
 
-## Getting help
-
-- **Discord**: https://discord.gg/37XJPXfz2w
-- **GitHub Issues** (reproducible bugs): https://github.com/lfnovo/open-notebook/issues
-- **GitHub Discussions** (questions and ideas): https://github.com/lfnovo/open-notebook/discussions
+1. **导入课题文献**：通过 arXiv ID / DOI / PDF 导入核心论文，自动建立标准 `bib_key` 与代码库索引。
+2. **构建跨论文文献矩阵**：使用内置 8 个 AI/DL 维度执行批量提取并人工复核锁定关键结论，沉淀为 Related Work 草稿。
+3. **记录复现与消融实验**：创建实验组，录入论文原报告 Baseline 与本地复现结果，自动计算 `Δ` 差值并追踪 GPU 算力与 Commit。
+4. **一键导出投稿材料**：直接导出 `booktabs` LaTeX 三线表、`references.bib` 与带 `\cite{}` 的分析段落至 Overleaf。

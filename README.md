@@ -1,331 +1,172 @@
-<a id="readme-top"></a>
-
-<!-- [![Contributors][contributors-shield]][contributors-url] -->
-[![Forks][forks-shield]][forks-url]
-[![Stargazers][stars-shield]][stars-url]
-[![Issues][issues-shield]][issues-url]
-[![MIT License][license-shield]][license-url]
-<!-- [![LinkedIn][linkedin-shield]][linkedin-url] -->
-
-<!-- PROJECT LOGO -->
-<br />
 <div align="center">
-  <a href="https://github.com/lfnovo/open-notebook">
-    <img src="docs/assets/hero.svg" alt="Logo">
-  </a>
 
-  <h3 align="center">Open Notebook</h3>
+# ResearchNotebook — 深度学习科研工作台
 
-  <p align="center">
-    An open source, privacy-focused alternative to Google's Notebook LM!
-    <br /><strong>Join our <a href="https://discord.gg/37XJPXfz2w">Discord server</a> for help, to share workflow ideas, and suggest features!</strong>
-    <br />
-    <a href="https://www.open-notebook.ai"><strong>Checkout our website »</strong></a>
-    <br />
-    Follow <a href="https://x.com/lfnovo">@lfnovo on X</a> for updates
-    <br />
-    <br />
-    <a href="docs/0-START-HERE/index.md">📚 Get Started</a>
-    ·
-    <a href="docs/3-USER-GUIDE/index.md">📖 User Guide</a>
-    ·
-    <a href="docs/2-CORE-CONCEPTS/index.md">✨ Features</a>
-    ·
-    <a href="docs/1-INSTALLATION/index.md">🚀 Deploy</a>
-  </p>
+**面向深度学习与 AI 研究者的开源自托管科研平台：打通「文献调研 → 论文复现 → 实验台账 → 论文写作」全闭环**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB.svg)](pyproject.toml)
+[![Next.js](https://img.shields.io/badge/Frontend-Next.js-000000.svg)](frontend/package.json)
+[![SurrealDB v2](https://img.shields.io/badge/Database-SurrealDB%20v2-FF00A0.svg)](docker-compose.yml)
+
+**简体中文** · [English](README_EN.md) · [在线轻量体验](https://dl-paper-ledger.cloud.run) · [完整文档](docs/index.md)
+
 </div>
-
-<p align="center">
-<a href="https://trendshift.io/repositories/14536" target="_blank"><img src="https://trendshift.io/api/badge/repositories/14536" alt="lfnovo%2Fopen-notebook | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
-</p>
-
-<div align="center">
-  <!-- Keep these links. Translations come from zdoc.app, which follows the current README automatically. Arabic and Turkish are hand-maintained under docs/i18n/ only because zdoc.app does not serve them; new languages are not added by hand (#1550). -->
-  <a href="docs/i18n/ar/README.md" dir="rtl">العربية</a> |
-  <a href="https://zdoc.app/de/lfnovo/open-notebook">Deutsch</a> | 
-  <a href="https://zdoc.app/es/lfnovo/open-notebook">Español</a> | 
-  <a href="https://zdoc.app/fr/lfnovo/open-notebook">français</a> | 
-  <a href="https://zdoc.app/ja/lfnovo/open-notebook">日本語</a> | 
-  <a href="https://zdoc.app/ko/lfnovo/open-notebook">한국어</a> | 
-  <a href="https://zdoc.app/pt/lfnovo/open-notebook">Português</a> | 
-  <a href="https://zdoc.app/ru/lfnovo/open-notebook">Русский</a> | 
-  <a href="docs/i18n/tr/README.md">Türkçe</a> |
-  <a href="https://zdoc.app/zh/lfnovo/open-notebook">中文</a>
-</div>
-
-## A private, multi-model, 100% local, full-featured alternative to Notebook LM
-
-![New Notebook](docs/assets/asset_list.png)
-
-In a world dominated by Artificial Intelligence, having the ability to think 🧠 and acquire new knowledge 💡, is a skill that should not be a privilege for a few, nor restricted to a single provider.
-
-**Open Notebook empowers you to:**
-- 🔒 **Control your data** - Keep your research private and secure
-- 🤖 **Choose your AI models** - 20+ providers including OpenAI, Anthropic, Google, Mistral, Ollama and any OpenAI-compatible server (LM Studio, vLLM)
-- 📚 **Organize multi-modal content** - PDFs, videos, audio, web pages, and more
-- 🎙️ **Generate professional podcasts** - Advanced multi-speaker podcast generation
-- 🔍 **Search intelligently** - Full-text and vector search across all your content
-- 💬 **Chat with context** - AI conversations powered by your research
-- 🌐 **Multi-language UI** - English, Arabic, Bengali, Catalan, Chinese (Simplified & Traditional), French, German, Hebrew, Indonesian, Italian, Japanese, Persian, Polish, Portuguese, Russian, Spanish, Swedish and Turkish
-
-Learn more about our project at [https://www.open-notebook.ai](https://www.open-notebook.ai)
 
 ---
 
-## 🆚 Open Notebook vs Google Notebook LM
+## 为什么做 ResearchNotebook？
 
-| Feature | Open Notebook | Google Notebook LM | Advantage |
-|---------|---------------|--------------------|-----------|
-| **Privacy & Control** | Self-hosted, your data | Google cloud only | Complete data sovereignty |
-| **AI Provider Choice** | 20+ providers, cloud or local (OpenAI, Anthropic, Google, Ollama, LM Studio, etc.) | Google models only | Flexibility and cost optimization |
-| **Podcast Speakers** | 1-4 speakers with custom profiles | 2 speakers only | Extreme flexibility |
-| **Content Transformations** | Custom and built-in | Limited options | Unlimited processing power |
-| **API Access** | Full REST API | No API | Complete automation |
-| **Deployment** | Docker, cloud, or local | Google hosted only | Deploy anywhere |
-| **Citations** | Answers cite the sources, notes and insights they used | Comprehensive with sources | Research integrity |
-| **Customization** | Open source, fully customizable | Closed system | Unlimited extensibility |
-| **Cost** | Pay only for AI usage | Free tier + Monthly subscription | Transparent and controllable |
+在深度学习与 AI 论文复现及投稿过程中，研究资料常常割裂在多个工具里：PDF 和 arXiv 论文散落在文件夹中、实验超参与指标记在零散的表格或 W&B 面板里、Related Work 的横向对比靠手动整理、写论文时还要反复对齐 BibTeX 引用键和 LaTeX 三线表格式。
 
-**Why Choose Open Notebook?**
-- 🔒 **Privacy First**: Your sensitive research stays completely private
-- 💰 **Cost Control**: Choose cheaper AI providers or run locally with Ollama
-- 🎙️ **Better Podcasts**: Full script control and multi-speaker flexibility vs limited 2-speaker deep-dive format
-- 🔧 **Unlimited Customization**: Modify, extend, and integrate as needed
-- 🌐 **No Vendor Lock-in**: Switch providers, deploy anywhere, own your data
+**ResearchNotebook** 将 **私有化多模型 AI 知识库** 与 **面向深度学习的结构化科研工具** 融合在一个可完全自托管的工作台中：
 
-### Built With
+- **实验记录台账（Experiment Ledger）**：专门面向论文复现与消融实验设计，自动计算实测结果与论文原报告指标的复现差值 `Δ`，支持 W&B/MLflow 批量导入、Python 训练脚本自动上报，以及一键导出顶会论文级 **LaTeX `booktabs` 三线表**。
+- **arXiv / DOI / BibTeX 学术文献管理**：一键解析论文元数据、自动提取 GitHub / Hugging Face 官方代码库地址、管理统一 `bib_key`，支持批量导出 `.bib` 并将笔记中的内部引用自动转换为 `\cite{bib_key}`。
+- **跨论文文献对比矩阵（Literature Matrix）**：内置 8 个 AI/DL 默认对比维度，支持自定义列、后台 AI 批量抽取、原文证据摘录、人工核对锁定，以及一键生成 Related Work 草稿与 LaTeX / Markdown / CSV 对比表。
+- **多源多模型知识库与写作辅助**：支持 PDF、网页、音视频、笔记与实验记录统一检索与问答，支持 OpenAI、Anthropic、Google Gemini、DeepSeek、Ollama 及任意 OpenAI 兼容接口，所有 API 凭据加密存储在私有数据库中。
 
-[![Python][Python]][Python-url] [![Next.js][Next.js]][Next-url] [![React][React]][React-url] [![SurrealDB][SurrealDB]][SurrealDB-url] [![LangChain][LangChain]][LangChain-url]
+---
 
-## 🚀 Quick Start
+## 核心功能全景
 
-### Prerequisites
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (macOS, Windows) or Docker Engine with the Compose plugin (Linux)
-- An API key from an AI provider, or a local model server such as Ollama. You add it in the UI, not in config files.
+| 模块 | 核心能力 | 典型科研收益 |
+| --- | --- | --- |
+| **实验记录台账** | 实验组管理、论文复现差值 `Δ` 自动计算、消融因子勾选矩阵、超参/Seed/硬件/GPUh/Git Commit 记录、一键克隆 Run | 快速定位复现偏差，防止实验记录遗失与超参混乱 |
+| **自动化数据接入** | W&B / MLflow CSV 与 JSON 批量导入、Python 训练回调 Webhook 与上报代码片段、AI 从论文原文自动抽取 Baseline 指标 | 训练结束即入库，省去手动抄表 |
+| **论文级 LaTeX 导出** | 一键生成 `booktabs` 三线表，自动为最优值加粗 `\textbf{}`、次优值下划线 `\underline{}`、消融项 `\checkmark` 与 `\cite{}` 引用 | 直接粘贴至 Overleaf，零手工排版错误 |
+| **学术文献与 BibTeX** | arXiv ID/URL 与 DOI 一键抓取元数据、自动提取开源代码链接、`.bib` 批量导出、引用 `[source:xxx]` 自动转 `\cite{bib_key}` | 统一参考文献键，贯通阅读、实验与写作 |
+| **跨论文文献矩阵** | 内置 8 个 DL 核心列（研究问题、核心方法、模型架构、数据集、关键指标、消融结论、局限性、开源代码），支持自定义列、AI 批量提取、人工锁定与原文证据溯源 | 快速梳理领域脉络，一键起草 Related Work |
+| **AI 知识库与对话** | 混合检索（全文 + 向量）、支持将实验台账注入 Notebook 对话上下文、支持基于实验数据起草分析段落、支持多角色播客生成 | 围绕真实实验数据与论文原文开展有据可查的科研对话 |
 
-### Step 1: Download docker-compose.yml
-```bash
-mkdir open-notebook && cd open-notebook
-curl -o docker-compose.yml https://raw.githubusercontent.com/lfnovo/open-notebook/main/docker-compose.yml
+### LaTeX 三线表导出样例
+
+从实验台账一键导出的 `booktabs` 表格可直接编译（自动标注最优加粗、次优下划线、复现差值与文献引用）：
+
+```latex
+% Requires \usepackage{booktabs,amssymb}
+\begin{table}[t]
+  \centering
+  \caption{Commonsense Reasoning (Llama-3-8B) on 8-Task Commonsense Avg.}
+  \label{tab:commonsense_reasoning}
+  \begin{tabular}{lccrrr}
+    \toprule
+    Method & Mag-Dir & Rank-Adapt & Avg Acc (\%) $\uparrow$ & GSM8K (\%) $\uparrow$ & Peak VRAM (GB) $\downarrow$ \\
+    \midrule
+    LoRA (r=32)~\cite{hu2022lora} & -- & -- & 80.5 {\scriptsize (-0.3)} & 62.1 {\scriptsize (-0.4)} & \underline{26.4} \\
+    DoRA (r=32)~\cite{liu2024dora} & \checkmark & -- & \underline{84.9} {\scriptsize (-0.3)} & \underline{66.8} {\scriptsize (-0.2)} & 29.1 \\
+    Ours (Adaptive-DoRA) & \checkmark & \checkmark & \textbf{86.1} & \textbf{68.4} & \textbf{24.8} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 ```
 
-This is the official [docker-compose.yml](docker-compose.yml) from this repository. It runs two services: `surrealdb` (the database) and `open_notebook` (UI, API and background worker).
+---
 
-### Step 2: Set your encryption key
-Create a `.env` file next to `docker-compose.yml` and set `OPEN_NOTEBOOK_ENCRYPTION_KEY` to a long random secret you generate yourself (for example with `openssl rand -hex 32`; [other options](docs/1-INSTALLATION/docker-compose.md#step-2-set-your-encryption-key)). The shipped compose file reads it from `.env`. Editing that line in `docker-compose.yml` is a valid alternative. It encrypts the API keys you store; keep it. When neither is set, the file falls back to `change-me-to-a-secret-string` only for installs that used that placeholder. If an existing install has a custom key in its old compose file, copy that exact key into `.env` before replacing the file; do not generate a new one. That fallback is public. Replace it before you save provider keys.
+## 系统架构
 
-> **Shared network or server?** The UI (`8502`) and API (`5055`) are published on all network interfaces and there is no password by default. If other devices can reach this machine, change those two port lines to `"127.0.0.1:8502:8502"` and `"127.0.0.1:5055:5055"`, or set `OPEN_NOTEBOOK_PASSWORD` in the same `.env` file, before starting.
+```mermaid
+flowchart LR
+    U["研究者浏览器"] --> FE["Next.js 前端 (:8502)\n实验台账 · 文献矩阵 · 知识库对话"]
+    FE -->|"/api/* 内部代理"| API["FastAPI 后端 (:5055)\nPapers · Experiments · Matrix · Chat"]
+    API --> DB[("SurrealDB v2\n结构化台账 + 向量检索")]
+    API --> CK[("SQLite Checkpoints\nLangGraph 会话状态")]
+    API --> WK["异步任务 Worker\n批量文献抽取 · 内容解析 · 播客生成"]
+    WK --> DB
+    API --> EXT["外部学术与模型服务\narXiv · Crossref · 多厂商 LLM/Embedding"]
+    WK --> EXT
+```
 
-### Step 3: Start services
+- **前端**：Next.js + React + TypeScript + Tailwind CSS + TanStack Query（完整支持中英文在内的多语言切换）
+- **后端**：Python 3.12 + FastAPI + LangGraph + Esperanto（多模型统一抽象）
+- **存储**：SurrealDB v2（图/文档/向量一体化，包含面向科研台账与文献矩阵的 v30 数据库迁移）+ 本地/云端对象存储
+
+---
+
+## 快速开始
+
+### 方式一：Docker Compose 本地部署（推荐）
+
+1. 克隆仓库并准备环境变量：
+
+```bash
+git clone https://github.com/frreunion/open-notebook.git
+cd open-notebook
+cp .env.example .env
+```
+
+2. 在 `.env` 中生成并填入加密密钥（必填）及可选访问密码：
+
+```bash
+# 生成 32 字节加密密钥，写入 OPEN_NOTEBOOK_ENCRYPTION_KEY
+openssl rand -hex 32
+```
+
+3. 启动完整服务（包含 SurrealDB、FastAPI、Worker 与 Next.js）：
+
 ```bash
 docker compose up -d
 ```
 
-Wait about 30 seconds, then open: **http://localhost:8502**
+启动后访问 `http://localhost:8502`，进入 **Manage → Models** 配置你的大模型 API Key（如 OpenAI、Gemini、Anthropic、DeepSeek 或本地 Ollama）即可开始使用。
 
-### Step 4: Connect an AI provider
-1. In the sidebar, open **Models** (under Manage).
-2. Find your provider (OpenAI, Anthropic, Google, etc.) and click **Add Configuration**.
-3. Enter a name and your API key (local providers such as Ollama need a **Base URL** instead), then click **Add Configuration**.
-4. Click **Test** on the new configuration to check the connection.
-5. Click **Models**, choose a **Model Type**, tick the models to add and click **Add**. Add at least one **Language** model and one **Embedding** model.
-6. Under **Default Model Assignments**, click **Auto-assign Defaults** (or pick the models yourself).
+### 方式二：单容器镜像本地构建运行
 
-Done! Create a notebook, add a source and start chatting. Full walkthrough: [Connect a provider](docs/4-AI-PROVIDERS/index.md#connect-a-provider).
+```bash
+docker build --target single -t research-notebook:single .
+docker run -d --name research-notebook \
+  -p 8502:8502 \
+  -e OPEN_NOTEBOOK_ENCRYPTION_KEY="$(openssl rand -hex 32)" \
+  -e API_URL="/api" \
+  -v "$(pwd)/notebook_data:/app/data" \
+  -v "$(pwd)/surreal_data:/mydata" \
+  research-notebook:single
+```
 
-> **Need an API key?** Get one from:
-> [OpenAI](https://platform.openai.com/api-keys) · [Anthropic](https://console.anthropic.com/settings/keys) · [Google](https://aistudio.google.com/app/apikey) · [Groq](https://console.groq.com/keys)
->
-> Anthropic and Groq have no embedding models; pair them with a provider that does (see the [matrix](#provider-support-matrix)).
+### 方式三：部署到 Google Cloud Run
 
-> **Want free local AI?** See the [Local Quick Start](docs/0-START-HERE/quick-start-local.md) (Ollama in Docker).
+本仓库内置了完整的 Google Cloud Run 生产部署配置（[Dockerfile.cloudrun](Dockerfile.cloudrun)、[cloudbuild.cloudrun.yaml](cloudbuild.cloudrun.yaml)、[scripts/cloudrun-entrypoint.sh](scripts/cloudrun-entrypoint.sh)），支持 Cloud Build 构建、Secret Manager 密钥托管与 Cloud Storage 自动持久化备份恢复。
+
+详细部署步骤请查阅：[Google Cloud Run 部署指南](docs/deployment-cloudrun.md)。
+
+> 如果你只想免部署快速体验「实验台账 + 文献矩阵 + BibTeX」核心交互，可直接访问轻量示例版：[https://dl-paper-ledger.cloud.run](https://dl-paper-ledger.cloud.run)。
+
+### 方式四：源码本地开发
+
+前置依赖：Python 3.12+、[uv](https://docs.astral.sh/uv/)、Node.js 22+、SurrealDB v2。
+
+```bash
+# 安装后端与前端依赖
+uv sync
+cd frontend && npm ci && cd ..
+
+# 运行后端检查与测试
+uv run ruff check .
+uv run python -m mypy .
+uv run pytest tests/
+
+# 运行前端检查与测试
+cd frontend && npm run lint && npm run test && npm run build
+```
+
+更多环境配置说明见 [快速开始与配置指南](docs/quick-start.md)。
 
 ---
 
-### 📚 More Installation Options
+## 项目文档
 
-- **[Local AI with Ollama](docs/0-START-HERE/quick-start-local.md)** - Run models locally without API costs
-- **[Docker Compose guide](docs/1-INSTALLATION/docker-compose.md)** - Settings, backups, updates, remote access
-- **[From Source (Developers)](docs/1-INSTALLATION/from-source.md)** - For development and contributions
-- **[Complete Installation Guide](docs/1-INSTALLATION/index.md)** - All deployment scenarios
-
----
-
-### 📖 Need Help?
-
-- **🤖 AI Installation Assistant**: [CustomGPT to help you install](https://chatgpt.com/g/g-68776e2765b48191bd1bae3f30212631-open-notebook-installation-assistant)
-- **🆘 Troubleshooting**: [5-minute troubleshooting guide](docs/6-TROUBLESHOOTING/quick-fixes.md)
-- **💬 Community Support**: [Discord Server](https://discord.gg/37XJPXfz2w)
-- **🐛 Report Issues**: [GitHub Issues](https://github.com/lfnovo/open-notebook/issues)
+- [文档总览](docs/index.md)
+- [快速开始与模型配置](docs/quick-start.md)
+- [实验记录台账使用指南](docs/experiment-ledger.md)
+- [学术文献（arXiv / DOI / BibTeX）与文献矩阵指南](docs/literature-matrix.md)
+- [Google Cloud Run 云端部署指南](docs/deployment-cloudrun.md)
+- [系统架构、数据模型与 API 参考](docs/architecture.md)
+- [项目愿景与设计原则](VISION.md) · [贡献指南](CONTRIBUTING.md) · [安全策略](SECURITY.md)
 
 ---
 
-## Star History
+## 许可证与致谢
 
-[![Star History Chart](https://star-history.dera.page/svg?repos=lfnovo/open-notebook&type=date&legend=top-left)](https://star-history.dera.page/#lfnovo/open-notebook&type=date&legend=top-left)
+本项目采用 [MIT License](LICENSE) 开源发布。
 
-
-## Provider Support Matrix
-
-Thanks to the [Esperanto](https://github.com/lfnovo/esperanto) library, we support these providers out of the box. The columns show the model types each provider offers; what you can use depends on your account.
-
-| Provider     | LLM Support | Embedding Support | Speech-to-Text | Text-to-Speech |
-|--------------|-------------|------------------|----------------|----------------|
-| OpenAI       | ✅          | ✅               | ✅             | ✅             |
-| Anthropic    | ✅          | ❌               | ❌             | ❌             |
-| Google (GenAI) | ✅          | ✅               | ✅             | ✅             |
-| Groq         | ✅          | ❌               | ✅             | ❌             |
-| Mistral      | ✅          | ✅               | ✅             | ✅             |
-| DeepSeek     | ✅          | ❌               | ❌             | ❌             |
-| xAI          | ✅          | ❌               | ❌             | ✅             |
-| OpenRouter   | ✅          | ✅               | ✅             | ✅             |
-| DashScope (Qwen) | ✅          | ❌               | ❌             | ❌             |
-| MiniMax      | ✅          | ❌               | ❌             | ✅             |
-| Novita       | ✅          | ❌               | ❌             | ❌             |
-| SiliconFlow  | ✅          | ❌               | ❌             | ❌             |
-| Z.ai         | ✅          | ❌               | ❌             | ❌             |
-| PayPerQ (PPQ) | ✅          | ✅               | ✅             | ✅             |
-| Cohere       | ✅          | ✅               | ❌             | ❌             |
-| Voyage       | ❌          | ✅               | ❌             | ❌             |
-| ElevenLabs   | ❌          | ❌               | ✅             | ✅             |
-| Deepgram     | ❌          | ❌               | ✅             | ✅             |
-| Ollama       | ✅          | ✅               | ❌             | ❌             |
-| oMLX         | ✅          | ✅               | ❌             | ❌             |
-| Azure OpenAI | ✅          | ✅               | ✅             | ✅             |
-| Vertex AI    | ✅          | ✅               | ❌             | ✅             |
-| OpenAI Compatible* | ✅          | ✅               | ✅             | ✅             |
-| Anthropic Compatible | ✅          | ❌               | ❌             | ❌             |
-
-*Supports LM Studio and any OpenAI-compatible endpoint. Prefer the native **oMLX** provider for [oMLX](https://omlx.ai/) (Apple Silicon); see [docs/5-CONFIGURATION/omlx.md](docs/5-CONFIGURATION/omlx.md).
-
-## ✨ Key Features
-
-### Core Capabilities
-- **🔒 Privacy-First**: Self-hosted; with local models nothing leaves your machine
-- **🎯 Multi-Notebook Organization**: Manage multiple research projects seamlessly
-- **📚 Universal Content Support**: PDFs, videos, audio, web pages, Office docs, and more
-- **🤖 Multi-Model AI Support**: 20+ providers including OpenAI, Anthropic, Ollama, Google, LM Studio, and more
-- **🎙️ Professional Podcast Generation**: Advanced multi-speaker podcasts with Episode Profiles
-- **🔍 Intelligent Search**: Full-text and vector search across all your content
-- **💬 Context-Aware Chat**: AI conversations powered by your research materials
-- **📝 AI-Assisted Notes**: Generate insights or write notes manually
-
-### Advanced Features
-- **⚡ Reasoning Model Support**: Full support for thinking models like DeepSeek-R1 and Qwen3
-- **🔧 Content Transformations**: Powerful customizable actions to summarize and extract insights
-- **🌐 Comprehensive REST API**: Full programmatic access for custom integrations [![API Docs](https://img.shields.io/badge/API-Documentation-blue?style=flat-square)](http://localhost:5055/docs)
-- **🔐 Optional Password Protection**: Secure public deployments with authentication
-- **📊 Fine-Grained Context Control**: Choose exactly what to share with AI models
-- **📎 Citations**: Get answers with proper source citations
-
-
-## Podcast Feature
-
-[![Check out our podcast sample](https://img.youtube.com/vi/D-760MlGwaI/0.jpg)](https://www.youtube.com/watch?v=D-760MlGwaI)
-
-## 📚 Documentation
-
-### Getting Started
-- **[📖 Introduction](docs/0-START-HERE/index.md)** - Learn what Open Notebook offers
-- **[⚡ Quick Start with a Cloud Provider](docs/0-START-HERE/quick-start-cloud.md)** - OpenAI, Anthropic, Google and more in 5 minutes
-- **[🔧 Installation](docs/1-INSTALLATION/index.md)** - Comprehensive setup guide
-- **[🎯 Run It Fully Local](docs/0-START-HERE/quick-start-local.md)** - Ollama/LM Studio, completely private
-
-### User Guide
-- **[📱 Interface Overview](docs/3-USER-GUIDE/interface-overview.md)** - Understanding the layout
-- **[📚 Notebooks, Sources & Notes](docs/2-CORE-CONCEPTS/notebooks-sources-notes.md)** - Organizing your research
-- **[📄 Adding Sources](docs/3-USER-GUIDE/adding-sources.md)** - Managing content types
-- **[📝 Working with Notes](docs/3-USER-GUIDE/working-with-notes.md)** - Creating and managing notes
-- **[💬 Chatting Effectively](docs/3-USER-GUIDE/chat-effectively.md)** - AI conversations
-- **[🔍 Search](docs/3-USER-GUIDE/search.md)** - Finding information
-
-### Advanced Topics
-- **[🎙️ Podcast Generation](docs/2-CORE-CONCEPTS/podcasts-explained.md)** - Create professional podcasts
-- **[🔧 Content Transformations](docs/3-USER-GUIDE/transformations.md)** - Customize content processing
-- **[🤖 AI Providers](docs/4-AI-PROVIDERS/index.md)** - Connect providers and set default models
-- **[🔌 MCP Integration](docs/5-CONFIGURATION/mcp-integration.md)** - Connect with Claude Desktop, VS Code and other MCP clients
-- **[🔧 REST API Reference](docs/7-DEVELOPMENT/api-reference.md)** - Complete API documentation
-- **[🔐 Security](docs/5-CONFIGURATION/security.md)** - Password protection and privacy
-- **[🚀 Deployment](docs/1-INSTALLATION/index.md)** - Complete deployment guides for all scenarios
-- **[🧭 Vision & Principles](VISION.md)** - What Open Notebook is, and where it's going
-- **[🛠️ Developer Docs](docs/7-DEVELOPMENT/index.md)** - Architecture, setup, contributing, decision records
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-## 🗺️ Where We're Going
-
-Right now the focus is on making the core experience (sources, chat, search, notes, podcasts) solid across every provider and deployment, before adding new product surfaces. The bigger directions under consideration, such as multi-user support, new output formats and agents operating Open Notebook through MCP, are described in the **Horizon** section of [VISION.md](VISION.md#horizon). They are directions, not dated promises.
-
-Explore [GitHub Discussions](https://github.com/lfnovo/open-notebook/discussions/categories/ideas) for proposed features and product ideas, and [open Issues](https://github.com/lfnovo/open-notebook/issues) for known bugs and approved work. Recent changes are in the [CHANGELOG](CHANGELOG.md).
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
-## 📖 Need Help?
-- **🤖 AI Installation Assistant**: We have a [CustomGPT built to help you install Open Notebook](https://chatgpt.com/g/g-68776e2765b48191bd1bae3f30212631-open-notebook-installation-assistant) - it will guide you through each step!
-- **New to Open Notebook?** Start with our [Getting Started Guide](docs/0-START-HERE/index.md)
-- **Need installation help?** Check our [Installation Guide](docs/1-INSTALLATION/index.md)
-- **Want to see it in action?** Try our [Quick Start Tutorial](docs/0-START-HERE/index.md)
-
-## 🤝 Community & Contributing
-
-### Join the Community
-- 💬 **[Discord Server](https://discord.gg/37XJPXfz2w)** - Get help, share ideas, and connect with other users
-- 𝕏 **[Follow @lfnovo on X](https://x.com/lfnovo)** - Project updates and news from the maintainer
-- 💡 **[GitHub Discussions](https://github.com/lfnovo/open-notebook/discussions)** - Ask questions and shape features, product direction, design, and architecture
-- 🐛 **[GitHub Issues](https://github.com/lfnovo/open-notebook/issues)** - Report reproducible bugs and find approved work
-- ⭐ **Star this repo** - Show your support and help others discover Open Notebook
-
-### Contributing
-We welcome contributions! We're especially looking for help with:
-- **Frontend Development**: Help improve our modern Next.js/React UI
-- **Testing & Bug Fixes**: Make Open Notebook more robust
-- **Feature Development**: Build the coolest research tool together
-- **Documentation**: Improve guides and tutorials
-
-**Current Tech Stack**: Python, FastAPI, Next.js, React, SurrealDB
-
-See our [Contributing Guide](CONTRIBUTING.md) for detailed information on how to get started, including our guidelines for [AI-assisted contributions](docs/7-DEVELOPMENT/contributing.md#ai-assisted-and-agent-generated-prs). To understand what we're building (and what we'll say no to), read [VISION.md](VISION.md).
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
-## 📄 License
-
-Open Notebook is MIT licensed. See the [LICENSE](LICENSE) file for details.
-
-
-**Community Support**:
-- 💬 [Discord Server](https://discord.gg/37XJPXfz2w) - Get help, share ideas, and connect with users
-- 𝕏 [Follow @lfnovo on X](https://x.com/lfnovo) - Project updates and news from the maintainer
-- 💡 [GitHub Discussions](https://github.com/lfnovo/open-notebook/discussions) - Ask questions and shape ideas
-- 🐛 [GitHub Issues](https://github.com/lfnovo/open-notebook/issues) - Report reproducible bugs and find approved work
-- 🌐 [Website](https://www.open-notebook.ai) - Learn more about the project
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
-<!-- MARKDOWN LINKS & IMAGES -->
-<!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
-[contributors-shield]: https://img.shields.io/github/contributors/lfnovo/open-notebook.svg?style=for-the-badge
-[contributors-url]: https://github.com/lfnovo/open-notebook/graphs/contributors
-[forks-shield]: https://img.shields.io/github/forks/lfnovo/open-notebook.svg?style=for-the-badge
-[forks-url]: https://github.com/lfnovo/open-notebook/network/members
-[stars-shield]: https://img.shields.io/github/stars/lfnovo/open-notebook.svg?style=for-the-badge
-[stars-url]: https://github.com/lfnovo/open-notebook/stargazers
-[issues-shield]: https://img.shields.io/github/issues/lfnovo/open-notebook.svg?style=for-the-badge
-[issues-url]: https://github.com/lfnovo/open-notebook/issues
-[license-shield]: https://img.shields.io/github/license/lfnovo/open-notebook.svg?style=for-the-badge
-[license-url]: https://github.com/lfnovo/open-notebook/blob/main/LICENSE
-[linkedin-shield]: https://img.shields.io/badge/-LinkedIn-black.svg?style=for-the-badge&logo=linkedin&colorB=555
-[linkedin-url]: https://linkedin.com/in/lfnovo
-[Next.js]: https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white
-[Next-url]: https://nextjs.org/
-[React]: https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black
-[React-url]: https://reactjs.org/
-[Python]: https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white
-[Python-url]: https://www.python.org/
-[LangChain]: https://img.shields.io/badge/LangChain-3A3A3A?style=for-the-badge&logo=chainlink&logoColor=white
-[LangChain-url]: https://www.langchain.com/
-[SurrealDB]: https://img.shields.io/badge/SurrealDB-FF5E00?style=for-the-badge&logo=databricks&logoColor=white
-[SurrealDB-url]: https://surrealdb.com/
+本项目基于 MIT 开源项目 [open-notebook](https://github.com/lfnovo/open-notebook) 进行二次开发与深度定制，在此向原项目作者及开源社区致谢。

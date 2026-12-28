@@ -1,115 +1,43 @@
-name: 🐛 Bug Report
-description: Report a bug or unexpected behavior (app is running but misbehaving)
+name: Bug Report / 问题反馈
+description: 报告可复现的程序错误、界面异常或接口问题
 title: "[Bug]: "
-labels: ["bug", "needs-triage"]
+labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting a bug! Please fill out the information below to help us understand and fix the issue.
-
-        Issues are for **reproducible bugs** and maintainer-created work items. Feature requests, ideas, behavior changes, product/design/architecture proposals, and contribution proposals belong in [Discussions](https://github.com/lfnovo/open-notebook/discussions/new?category=ideas).
-
-        **Installation or setup problem?** Use the "Installation Issue" template instead.
-
-  - type: checkboxes
-    id: bug-confirmation
-    attributes:
-      label: Is this a reproducible bug?
-      description: Ideas and feature requests belong in Discussions and may be converted there if opened as Issues.
-      options:
-        - label: I confirm this is a reproducible bug, not a feature request, idea, question, or contribution proposal.
-          required: true
-
+        感谢反馈问题！请在提交前确认已查阅 [快速开始与排障文档](https://github.com/frreunion/open-notebook/blob/main/docs/quick-start.md)。
   - type: textarea
-    id: what-happened
+    id: description
     attributes:
-      label: What did you do when it broke?
-      description: Describe the steps you took that led to the bug
-      placeholder: |
-        1. I went to the Notebooks page
-        2. I clicked on "Create New Notebook"
-        3. I filled in the form and clicked "Save"
-        4. Then the error occurred...
+      label: 问题描述
+      description: 清晰简述遇到的问题及预期行为
     validations:
       required: true
-
   - type: textarea
-    id: how-broke
+    id: repro
     attributes:
-      label: How did it break?
-      description: What happened that was unexpected? What did you expect to happen instead?
+      label: 复现步骤
       placeholder: |
-        Expected: The notebook should be created and I should see it in the list
-        Actual: I got an error message saying "Failed to create notebook"
+        1. 打开页面 '...'
+        2. 执行操作 '...'
+        3. 观察到报错 '...'
     validations:
       required: true
-
-  - type: textarea
-    id: logs-screenshots
-    attributes:
-      label: Logs or Screenshots
-      description: |
-        Please provide any error messages, logs, or screenshots that might help us understand the issue.
-
-        **How to get logs:**
-        - Docker: `docker compose logs -f open_notebook`
-        - Check browser console (F12 → Console tab)
-      placeholder: |
-        Paste logs here or drag and drop screenshots.
-
-        Error messages, stack traces, or browser console errors are very helpful!
-    validations:
-      required: false
-
   - type: dropdown
-    id: version
+    id: module
     attributes:
-      label: Open Notebook Version
-      description: Which version are you using?
+      label: 所属模块
       options:
-        - v1-latest (Docker)
-        - v1-latest-single (Docker, deprecated)
-        - Latest from main branch
-        - Other (please specify in additional context)
+        - 实验记录台账（Experiment Ledger）
+        - 学术文献 / arXiv / BibTeX
+        - 跨论文文献矩阵（Literature Matrix）
+        - 知识库 / 多模型对话 / 播客
+        - 部署与运行环境（Docker / Cloud Run / 本地）
     validations:
       required: true
-
   - type: textarea
-    id: environment
+    id: logs
     attributes:
-      label: Environment
-      description: What environment are you running in?
-      placeholder: |
-        - OS: Ubuntu 22.04 / Windows 11 / macOS 14
-        - Browser: Chrome 120
-    validations:
-      required: false
-
-  - type: textarea
-    id: additional-context
-    attributes:
-      label: Additional Context
-      description: Any other information that might be helpful
-      placeholder: "This started happening after I upgraded to v1.5.0..."
-    validations:
-      required: false
-
-  - type: checkboxes
-    id: willing-to-contribute
-    attributes:
-      label: Contribution
-      description: Would you like to work on fixing this bug?
-      options:
-        - label: I am a developer and would like to work on fixing this issue (pending maintainer approval)
-          required: false
-
-  - type: markdown
-    attributes:
-      value: |
-        ---
-        **Next Steps:**
-        1. A maintainer will review your bug report
-        2. If you checked the box above and want to fix it, please propose your solution approach
-        3. Wait for assignment before starting development
-        4. See our [Contributing Guide](https://github.com/lfnovo/open-notebook/blob/main/CONTRIBUTING.md) for more details
+      label: 报错日志或截图
+      description: 如有终端日志或浏览器控制台输出，请粘贴于此（注意脱敏 API Key 与密码）

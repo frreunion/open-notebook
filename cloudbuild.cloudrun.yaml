@@ -1,0 +1,29 @@
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    id: 'build-single-base'
+    args:
+      - 'build'
+      - '--target'
+      - 'single'
+      - '-t'
+      - 'open-notebook-single-base:local'
+      - '.'
+
+  - name: 'gcr.io/cloud-builders/docker'
+    id: 'wrap-cloudrun-entrypoint'
+    args:
+      - 'build'
+      - '-f'
+      - 'Dockerfile.cloudrun'
+      - '--build-arg'
+      - 'BASE_IMAGE=open-notebook-single-base:local'
+      - '-t'
+      - '${_IMAGE_URI}'
+      - '.'
+
+images:
+  - '${_IMAGE_URI}'
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+timeout: '1800s'

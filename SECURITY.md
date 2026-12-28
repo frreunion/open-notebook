@@ -1,65 +1,18 @@
-# Security Policy
+# 安全策略（Security Policy）
 
-## Supported Versions
+## 安全设计要点
 
-Open Notebook is an actively developed project. Security fixes are applied to the
-**latest released version** only; there are no long-term support branches.
+- **凭据加密存储**：通过 `OPEN_NOTEBOOK_ENCRYPTION_KEY` 对数据库中保存的 AI Provider API Key 进行对称加密（支持 `_FILE` 或云端 Secret Manager 注入）。
+- **访问认证保护**：公网部署时请务必配置高强度 `OPEN_NOTEBOOK_PASSWORD`（并通过环境变量或 Secret Manager 注入），避免未授权访问界面与 REST API。
+- **查询防注入**：所有 SurrealQL 查询均采用参数化绑定（`$param`），禁止字符串拼接用户输入。
+- **最小暴露面**：生产环境建议仅通过 HTTPS（如 Cloud Run 或反向代理）对外暴露前端端口 `8502`，由 Next.js 内部代理 `/api/*` 到 FastAPI `5055`，不要将 SurrealDB `8000` 或内部端口直接暴露到公网。
 
-| Version | Supported          |
-| ------- | ------------------ |
-| Latest release (`1.x`, current minor) | :white_check_mark: |
-| Older releases | :x: |
+## 部署安全检查清单
 
-If you are running an older version, please upgrade to the latest release before
-reporting an issue — the problem may already be fixed.
+1. 使用 `openssl rand -hex 32` 生成独立的 `OPEN_NOTEBOOK_ENCRYPTION_KEY` 与 `OPEN_NOTEBOOK_PASSWORD`。
+2. 切勿将 `.env`、私钥文件或数据库快照提交至 Git 仓库。
+3. 在 Google Cloud Run 等云平台部署时，使用 **Secret Manager** 挂载敏感环境变量，参考 [Google Cloud Run 部署指南](docs/deployment-cloudrun.md)。
 
-## Reporting a Vulnerability
+## 漏洞反馈
 
-**Please do not report security vulnerabilities through public GitHub issues,
-discussions, or pull requests.**
-
-Instead, report them privately through GitHub's built-in **private vulnerability
-reporting**:
-
-1. Go to the [Security tab](https://github.com/lfnovo/open-notebook/security) of
-   the repository.
-2. Click **"Report a vulnerability"**.
-3. Fill out the form with as much detail as you can.
-
-This keeps the report private between you and the maintainers until a fix is
-available.
-
-When reporting, please include where relevant:
-
-- A description of the vulnerability and its impact.
-- Steps to reproduce (a proof of concept, affected endpoint/component, or sample
-  configuration).
-- The Open Notebook version and how you are running it (Docker Compose,
-  single-container, from source).
-- Any suggested remediation, if you have one.
-
-## What to Expect
-
-- **Acknowledgement:** we aim to acknowledge a report within **5 business days**.
-- **Assessment:** we will investigate, confirm the issue, and determine the
-  affected versions.
-- **Fix & disclosure:** once a fix is ready we will release it and, with your
-  consent, credit you in the release notes. We follow a coordinated-disclosure
-  approach and ask that you keep the report private until a fix is published.
-
-## Scope
-
-Open Notebook is **self-hosted**: you run the API, frontend, and SurrealDB
-yourself, and you control the AI provider credentials. Please keep in mind:
-
-- The built-in password middleware (`OPEN_NOTEBOOK_PASSWORD`) is a basic access
-  control, not a full authentication system. See
-  [docs/5-CONFIGURATION/security.md](docs/5-CONFIGURATION/security.md) for
-  hardening guidance (encryption key, reverse proxy, CORS, default credentials).
-- Misconfiguration of your own deployment (e.g. exposing SurrealDB with default
-  credentials, or running without `OPEN_NOTEBOOK_ENCRYPTION_KEY`) is a
-  deployment concern covered by that hardening guide rather than a vulnerability
-  in the project — though we welcome reports where the defaults or docs actively
-  steer users toward an insecure setup.
-
-Thank you for helping keep Open Notebook and its users safe.
+如发现潜在安全漏洞，请勿在公开 Issue 中直接披露可复现利用细节，请通过仓库的 Private Vulnerability Reporting 功能或直接联系仓库维护者私下反馈，我们将在核实后尽快修复。

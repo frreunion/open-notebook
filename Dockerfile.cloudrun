@@ -1,0 +1,9 @@
+# Cloud Run wrapper stage extending the official single-container target
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+
+USER root
+COPY scripts/cloudrun-entrypoint.sh /app/scripts/cloudrun-entrypoint.sh
+RUN chmod +x /app/scripts/cloudrun-entrypoint.sh
+
+ENTRYPOINT ["/app/scripts/cloudrun-entrypoint.sh"]
